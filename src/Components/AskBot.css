@@ -1,0 +1,206 @@
+.askbot-wrap {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 150;
+}
+
+.askbot-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.05rem 0.55rem 0.6rem;
+  border-radius: 999px;
+  background: var(--ink-2);
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.2s ease;
+}
+
+.askbot-fab.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.askbot-fab:hover {
+  border-color: var(--accent);
+}
+
+.askbot-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.askbot-panel {
+  width: min(350px, calc(100vw - 2rem));
+  height: 460px;
+  margin-bottom: 0.75rem;
+  background: var(--ink-2);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalUp 0.25s ease;
+}
+
+.askbot-header {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.askbot-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.askbot-title strong {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.1;
+}
+
+.askbot-title small {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.askbot-close {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.askbot-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bot-msg {
+  max-width: 86%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.bot-msg.bot {
+  align-self: flex-start;
+  background: var(--ink-3);
+  color: var(--cream);
+}
+
+.bot-msg.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.bot-link {
+  display: inline-block;
+  margin-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.typing-dots {
+  display: inline-flex;
+  gap: 5px;
+  padding: 0.8rem 1rem;
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: dotBounce 1s infinite;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes dotBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+.askbot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.askbot-chips button {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.askbot-chips button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.askbot-form {
+  display: flex;
+  border-top: 1px solid var(--border);
+}
+
+.askbot-form input {
+  flex: 1;
+  background: var(--ink);
+  border: none;
+  color: var(--cream);
+  padding: 0.8rem 1rem;
+  font-size: 0.86rem;
+}
+
+.askbot-form input:focus {
+  outline: none;
+}
+
+.askbot-form button {
+  background: var(--accent);
+  color: var(--ink);
+  border: none;
+  padding: 0 1.1rem;
+  font-weight: 800;
+  font-size: 1rem;
+}
