@@ -6,17 +6,38 @@ import './Projects.css';
 
 const Project = () => {
   const [modalIdx, setModalIdx] = useState(null);
+  const [showEmbed, setShowEmbed] = useState(false);
+
+  const openCaseStudy = (index) => {
+    setShowEmbed(false);
+    setModalIdx(index);
+  };
+
+  const closeModal = () => {
+    setShowEmbed(false);
+    setModalIdx(null);
+  };
+
+  const openNextProject = () => {
+    setShowEmbed(false);
+    setModalIdx((prev) => (prev + 1) % content.projects.length);
+  };
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') setModalIdx(null);
+      if (e.key === 'Escape') {
+        setShowEmbed(false);
+        setModalIdx(null);
+      }
     };
+
     if (modalIdx !== null) {
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', onKey);
     } else {
       document.body.style.overflow = '';
     }
+
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
@@ -24,10 +45,6 @@ const Project = () => {
   }, [modalIdx]);
 
   const activeProject = modalIdx !== null ? content.projects[modalIdx] : null;
-
-  const openNextProject = () => {
-    setModalIdx((prev) => (prev + 1) % content.projects.length);
-  };
 
   return (
     <section id="projects" className="section-pad">
@@ -85,10 +102,22 @@ const Project = () => {
                   <button
                     type="button"
                     className="btn-primary"
-                    onClick={() => setModalIdx(index)}
+                    onClick={() => openCaseStudy(index)}
                   >
                     Case study <span>↗</span>
                   </button>
+
+                  {proj.liveDemo && (
+                    <a
+                      href={proj.liveDemo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-ghost"
+                    >
+                      Live Demo ↗
+                    </a>
+                  )}
+
                   {proj.github === 'private' ? (
                     <button type="button" className="btn-ghost" disabled>
                       Code private
@@ -114,7 +143,18 @@ const Project = () => {
                       <span />
                       <span />
                     </div>
-                    <span className="mock-url">{proj.demoLabel}</span>
+                    {proj.liveDemo ? (
+                      <a
+                        href={proj.liveDemo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mock-url"
+                      >
+                        {proj.demoLabel} ↗
+                      </a>
+                    ) : (
+                      <span className="mock-url">{proj.demoLabel}</span>
+                    )}
                   </div>
                   <div className="mock-screen">
                     <span className="mock-screen-num">{proj.num}</span>
@@ -138,7 +178,7 @@ const Project = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-modal-title"
-          onClick={() => setModalIdx(null)}
+          onClick={closeModal}
         >
           <div className="case-modal" onClick={(e) => e.stopPropagation()}>
             <div className="case-top">
@@ -149,7 +189,7 @@ const Project = () => {
                 type="button"
                 className="case-close"
                 aria-label="Close case study"
-                onClick={() => setModalIdx(null)}
+                onClick={closeModal}
               >
                 ✕
               </button>
@@ -159,6 +199,39 @@ const Project = () => {
               {activeProject.name}
             </h2>
             <p className="case-subtitle">{activeProject.subtitle}</p>
+
+            {activeProject.liveDemo && (
+              <div className="case-live-wrap">
+                <div className="case-live-bar">
+                  <button
+                    type="button"
+                    className="btn-ghost case-embed-btn"
+                    onClick={() => setShowEmbed((prev) => !prev)}
+                  >
+                    {showEmbed ? 'Hide Live App' : 'Preview Live App Inside'}
+                  </button>
+                  <a
+                    href={activeProject.liveDemo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="case-open-ext"
+                  >
+                    Open in new tab ↗
+                  </a>
+                </div>
+
+                {showEmbed && (
+                  <div className="case-iframe-box">
+                    <iframe
+                      src={activeProject.liveDemo}
+                      title={`${activeProject.name} live app`}
+                      loading="lazy"
+                      className="case-iframe"
+                    />
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="case-grid">
               <div className="case-block">
@@ -186,6 +259,16 @@ const Project = () => {
             </div>
 
             <div className="case-footer">
+              {activeProject.liveDemo && (
+                <a
+                  href={activeProject.liveDemo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-ghost"
+                >
+                  Live Demo ↗
+                </a>
+              )}
               {activeProject.github !== 'private' && (
                 <a
                   href={activeProject.github}

@@ -104,7 +104,7 @@ export const content = {
   ],
 
   projects: [
-    {
+   {
       id: 'bike-rental',
       num: '01',
       badge: 'DATA SCIENCE & ML',
@@ -113,8 +113,9 @@ export const content = {
       description:
         'An end-to-end machine learning regression system that forecasts hourly and daily bike rental demand based on weather, season, and time patterns, deployed as an interactive Streamlit app.',
       tech: ['Python', 'Pandas', 'NumPy', 'Scikit-Learn', 'Seaborn', 'Streamlit'],
-      github: 'https://github.com', // TODO: Add actual GitHub link or set to "private"
-      demoLabel: 'bike-demand-ml.streamlit.app',
+      github: 'https://github.com/Kalyan630/Bike-Prediction',
+      liveDemo: 'https://bike-prediction-model.streamlit.app/',
+      demoLabel: 'bike-prediction-model.streamlit.app',
       accentTheme: 'amber',
       highlights: ['Feature Engineering', 'Regression Modelling', 'Interactive Forecast UI'],
       caseStudy: {
