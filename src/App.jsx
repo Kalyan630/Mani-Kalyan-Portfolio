@@ -12,6 +12,7 @@ import Journey from './Components/Journey';
 import Contact from './Components/Contact/Contact';
 import Footer from './Components/Footer/Footer';
 import AskBot from './Components/AskBot';
+import GitHubStats from './Components/GitHubStats';
 
 const App = () => {
   return (
@@ -24,6 +25,7 @@ const App = () => {
         <Numbers />
         <StoryScroll />
         <Project />
+        <GitHubStats />
         <HowIWork />
         <Skills />
         <Journey />
