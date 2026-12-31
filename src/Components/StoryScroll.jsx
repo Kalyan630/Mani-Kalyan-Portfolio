@@ -1,37 +1,51 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { content } from '../data/content';
 import './StoryScroll.css';
+
+const STEP_DURATION = 3200; // 3.2 seconds per step
 
 const StoryScroll = () => {
   const outerRef = useRef(null);
   const [stepIdx, setStepIdx] = useState(0);
-  const [progress, setProgress] = useState(0);
+  const [inView, setInView] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  const steps = content.storySteps;
 
   useEffect(() => {
-    const onScroll = () => {
-      const el = outerRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const totalScrollable = el.offsetHeight - window.innerHeight;
-      if (totalScrollable <= 0) return;
+    const el = outerRef.current;
+    if (!el) return;
 
-      const p = Math.max(0, Math.min(1, -rect.top / totalScrollable));
-      setProgress(p);
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.25 }
+    );
 
-      if (p < 0.34) setStepIdx(0);
-      else if (p < 0.68) setStepIdx(1);
-      else setStepIdx(2);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
-  const step = content.storySteps[stepIdx];
+  const step = steps[stepIdx];
+  const fillFrom = stepIdx / steps.length;
+  const fillTo = (stepIdx + 1) / steps.length;
+
+  const handleRailEnd = (e) => {
+    if (e.animationName !== 'storyRailProgress') return;
+    setStepIdx((prev) => (prev + 1) % steps.length);
+  };
 
   return (
-    <section ref={outerRef} className="story-outer" aria-label="Workflow story">
+    <section
+      ref={outerRef}
+      className="story-outer"
+      aria-label="Workflow story"
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') setPaused(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse') setPaused(false);
+      }}
+    >
       <div className="story-sticky">
         <div className="story-ring" aria-hidden="true" />
 
@@ -58,16 +72,34 @@ const StoryScroll = () => {
 
         <div className="story-rail">
           <div className="story-rail-labels">
-            {content.storySteps.map((s, idx) => (
-              <span key={s.num} className={idx === stepIdx ? 'active' : ''}>
+            {steps.map((s, idx) => (
+              <span
+                key={s.num}
+                role="button"
+                tabIndex={0}
+                className={idx === stepIdx ? 'active' : ''}
+                onClick={() => setStepIdx(idx)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setStepIdx(idx);
+                  }
+                }}
+              >
                 {s.num} {s.word.replace('.', '')}
               </span>
             ))}
           </div>
           <div className="story-rail-track">
             <div
-              className="story-rail-fill"
-              style={{ width: `${Math.max(8, progress * 100)}%` }}
+              key={stepIdx}
+              className={`story-rail-fill ${paused || !inView ? 'is-paused' : ''}`}
+              style={{
+                '--fill-from': fillFrom,
+                '--fill-to': fillTo,
+                animationDuration: `${STEP_DURATION}ms`,
+              }}
+              onAnimationEnd={handleRailEnd}
             />
           </div>
         </div>
