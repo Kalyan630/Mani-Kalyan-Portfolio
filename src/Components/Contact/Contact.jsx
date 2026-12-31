@@ -4,10 +4,14 @@ import SectionLabel from '../SectionLabel';
 import Reveal from '../Reveal';
 import './Contact.css';
 
+const FORMSPREE_URL = 'https://formspree.io/f/mgayqznw';
+
 const Contact = () => {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [error, setError] = useState('');
 
   const handleCopy = async () => {
@@ -20,16 +24,62 @@ const Contact = () => {
     }
   };
 
-  const handleSubmit = (e) => {
+  const clearFeedback = () => {
+    if (error) setError('');
+    if (status === 'sent' || status === 'error') setStatus('idle');
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name.trim() || !message.trim()) {
-      setError('Please fill in both your name and message.');
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+    const cleanMsg = message.trim();
+
+    if (!cleanName || !cleanEmail || !cleanMsg) {
+      setError('Please fill in your name, email, and message.');
       return;
     }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+
     setError('');
-    const subject = encodeURIComponent(`Portfolio enquiry from ${name.trim()}`);
-    const body = encodeURIComponent(message.trim());
-    window.location.href = `mailto:${content.profile.email}?subject=${subject}&body=${body}`;
+    setStatus('sending');
+
+    try {
+      const formData = new FormData();
+      formData.append('name', cleanName);
+      formData.append('email', cleanEmail);
+      formData.append('message', cleanMsg);
+      formData.append('_subject', `Portfolio enquiry from ${cleanName}`);
+
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      });
+
+      if (res.ok) {
+        setStatus('sent');
+        setName('');
+        setEmail('');
+        setMessage('');
+      } else {
+        const data = await res.json().catch(() => null);
+        setStatus('error');
+        setError(
+          data?.errors?.[0]?.message ||
+            'Could not send right now. Please email me directly.'
+        );
+      }
+    } catch {
+      setStatus('error');
+      setError(
+        'Network error. Please check your connection or email me directly.'
+      );
+    }
   };
 
   return (
@@ -98,10 +148,32 @@ const Contact = () => {
                 <label htmlFor="c-name">YOUR NAME</label>
                 <input
                   id="c-name"
+                  name="name"
                   type="text"
+                  autoComplete="name"
                   placeholder="Enter your name"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    clearFeedback();
+                  }}
+                  required
+                />
+              </div>
+
+              <div className="u-field">
+                <label htmlFor="c-email">YOUR EMAIL</label>
+                <input
+                  id="c-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    clearFeedback();
+                  }}
                   required
                 />
               </div>
@@ -110,21 +182,42 @@ const Contact = () => {
                 <label htmlFor="c-msg">MESSAGE</label>
                 <textarea
                   id="c-msg"
+                  name="message"
                   rows="4"
                   placeholder="Tell me about the role or project..."
                   value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    clearFeedback();
+                  }}
                   required
                 />
               </div>
 
               {error && <p className="form-error">{error}</p>}
-              <p className="form-note">
-                Opens your email app with the message ready to send.
-              </p>
+              {status === 'sent' && (
+                <p className="form-success">
+                  Message sent! Thanks for reaching out — I&apos;ll reply soon.
+                </p>
+              )}
+              {status !== 'sent' && (
+                <p className="form-note">
+                  Messages go straight to my inbox — no email app needed.
+                </p>
+              )}
 
-              <button type="submit" className="btn-primary">
-                Send message <span>→</span>
+              <button
+                type="submit"
+                className="btn-primary"
+                disabled={status === 'sending'}
+              >
+                {status === 'sending' ? (
+                  'Sending...'
+                ) : (
+                  <>
+                    Send message <span>→</span>
+                  </>
+                )}
               </button>
             </form>
           </div>
