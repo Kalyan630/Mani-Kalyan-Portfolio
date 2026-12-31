@@ -7,7 +7,7 @@ const STEP_DURATION = 3200; // 3.2 seconds per step
 const StoryScroll = () => {
   const outerRef = useRef(null);
   const [stepIdx, setStepIdx] = useState(0);
-  const [inView, setInView] = useState(false);
+  const [inView, setInView] = useState(true);
   const [paused, setPaused] = useState(false);
 
   const steps = content.storySteps;
@@ -18,7 +18,7 @@ const StoryScroll = () => {
 
     const observer = new IntersectionObserver(
       ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.25 }
+      { threshold: 0.05 }
     );
 
     observer.observe(el);

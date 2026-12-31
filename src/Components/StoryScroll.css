@@ -259,3 +259,36 @@
   }
 }
 }
+/* Force remove scroll lock & ensure smooth auto-play */
+.story-outer {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+.story-sticky {
+  position: relative !important;
+  top: auto !important;
+  height: auto !important;
+  min-height: 560px;
+}
+
+.story-rail-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  animation: storyRailProgress 3200ms linear forwards;
+}
+
+.story-rail-fill.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes storyRailProgress {
+  from {
+    transform: scaleX(var(--fill-from, 0));
+  }
+  to {
+    transform: scaleX(var(--fill-to, 1));
+  }
+}
