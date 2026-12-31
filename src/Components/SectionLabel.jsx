@@ -1,4 +1,4 @@
-import React from 'react';
+
 
 const SectionLabel = ({ left, right, onPaper = false }) => {
   return (

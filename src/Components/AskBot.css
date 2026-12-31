@@ -204,3 +204,15 @@
   font-weight: 800;
   font-size: 1rem;
 }
+@media (max-width: 480px) {
+  .askbot-wrap {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .askbot-panel {
+    width: calc(100vw - 24px);
+    max-height: 75vh;
+    max-height: 75dvh;
+  }
+}

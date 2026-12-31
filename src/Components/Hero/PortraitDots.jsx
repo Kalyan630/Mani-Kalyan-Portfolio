@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const PortraitDots = ({ src, alt }) => {
   const canvasRef = useRef(null);

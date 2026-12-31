@@ -1,4 +1,3 @@
-import React from 'react';
 import { content } from '../data/content';
 import SectionLabel from './SectionLabel';
 import Reveal from './Reveal';

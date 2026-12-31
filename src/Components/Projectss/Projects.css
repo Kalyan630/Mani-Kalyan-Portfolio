@@ -355,4 +355,28 @@
   .case-grid {
     grid-template-columns: 1fr;
   }
+  /* Long live demo URL mobile lo overflow avvakunda */
+.mock-url {
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+/* Mobile browser address bar height marithe modal cut avvakunda */
+.case-modal {
+  max-height: 90vh;
+  max-height: 90dvh;
+}
+
+/* Chinna height laptops (e.g., 1366x768) lo sticky cards neat ga padadaniki */
+@media (min-width: 861px) and (max-height: 800px) {
+  .stack-card {
+    padding: 1.5rem 2rem;
+    gap: 1.5rem;
+  }
+
+  .mock-screen {
+    min-height: 200px;
+    padding: 1.5rem;
+  }
+}
 }

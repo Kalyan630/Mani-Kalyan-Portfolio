@@ -197,4 +197,32 @@ img {
   .section-label-right {
     display: none;
   }
+  /* Sideways scroll aapi, sticky cards break kakunda */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Mobile tap chesinappudu browser auto-zoom rakunda */
+@media (max-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Smooth button wrapping on very small phones */
+@media (max-width: 400px) {
+  .hero-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-corners {
+    font-size: 0.56rem;
+    letter-spacing: 0.05em;
+  }
+}
 }

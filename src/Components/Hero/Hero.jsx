@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { content } from '../../data/content';
 import PortraitDots from './PortraitDots';
 import './Hero.css';
